@@ -10,6 +10,12 @@ export interface IMovieFilters {
   pageSize: number;
 }
 
+// Ajoute un "\" devant les caractères spéciaux des regex : "a.b" -> "a\.b"
+function escapeRegex(text: string): string {
+ return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+
 export async function findAllGenres(): Promise<string[]> {
   const genres: string[] = await movieModel.distinct("genres").exec();
   return genres.sort();
@@ -72,6 +78,8 @@ export async function searchMovies(filters: IMovieFilters) {
   }
 
 }
+
+
 
 
 
